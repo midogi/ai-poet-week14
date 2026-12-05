@@ -1,4 +1,5 @@
 import os
+import re
 
 import streamlit as st
 from langchain_openai import ChatOpenAI
@@ -32,6 +33,11 @@ if submitted:
 
     if not api_key:
         st.error("Streamlit Secrets에 OPENAI_API_KEY를 설정해주세요.")
+        st.stop()
+
+    api_key = api_key.strip() if isinstance(api_key, str) else ""
+    if re.fullmatch(r"sk-[A-Za-z0-9_-]{20,}", api_key) is None:
+        st.error("API 키 형식이 올바르지 않아요. Secrets에 sk-로 시작하는 실제 키를 입력해주세요.")
         st.stop()
 
     with st.spinner("시 작성 중..."):
